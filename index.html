@@ -3,214 +3,276 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learn (Beta v2) · Trade FREEDM</title>
+<title>Learn (Beta v3) · Trade FREEDM</title>
 <style>
-:root{--bg:#070b14;--panel:#0d1424;--panel2:#111a2e;--line:#1c2742;--text:#e8eefc;--mute:#8d9bb8;--blue:#4da3ff;--cyan:#5ee0ff;--green:#3ddc97}
+:root{--bg:#050914;--glass:rgba(16,26,48,.62);--line:rgba(120,170,255,.16);--text:#eaf1ff;--mute:#8fa2c7;--blue:#4da3ff;--cyan:#5ee0ff;--violet:#8b7bff;--green:#3ddc97;--amber:#ffc857}
 *{box-sizing:border-box;margin:0}
-body{background:radial-gradient(1200px 500px at 70% -10%,#12234a55,transparent),var(--bg);color:var(--text);font:15px/1.5 -apple-system,Inter,Segoe UI,sans-serif}
+html{scroll-behavior:smooth}
+body{color:var(--text);font:15px/1.5 -apple-system,Inter,"Segoe UI",sans-serif;background:var(--bg);
+ background-image:radial-gradient(900px 500px at 85% -5%,rgba(77,163,255,.18),transparent 60%),radial-gradient(700px 500px at -5% 25%,rgba(139,123,255,.14),transparent 60%),linear-gradient(rgba(120,170,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.045) 1px,transparent 1px);
+ background-size:auto,auto,44px 44px,44px 44px;background-attachment:fixed}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1000px;margin:0 auto;padding:28px 24px 80px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-h1{font-size:30px;letter-spacing:-.5px}
-.beta{font-size:11px;letter-spacing:.12em;color:var(--cyan);border:1px solid #2a5a7a;border-radius:99px;padding:3px 10px;margin-left:10px;vertical-align:middle}
-.sub{color:var(--mute);margin-top:4px}
-.search{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-width:280px;color:var(--mute)}
-h2{font-size:13px;letter-spacing:.14em;color:var(--cyan);margin:40px 0 12px;font-weight:700}
-.meta{color:var(--mute);font-size:12.5px}
-.tag{font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
-.tag.free{color:var(--green);border-color:#1f6b4d}
-.tag.soon{color:#ffc857;border-color:#7a5d1f}
-/* details blocks */
-details{background:var(--panel);border:1px solid var(--line);border-radius:14px}
-details>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:12px}
-details>summary::-webkit-details-marker{display:none}
-details>summary::after{content:"▾";margin-left:auto;color:var(--mute);transition:.2s}
-details[open]>summary::after{transform:rotate(180deg)}
-details[open]{border-color:#26406e}
-.body{padding:0 18px 16px}
-/* academy */
-.academy{background:linear-gradient(135deg,#10234a,#0d1424);border-color:#234a85}
-.academy summary b{font-size:19px}
-.path{display:flex;flex-direction:column;gap:8px;counter-reset:s}
-.row{display:flex;align-items:center;gap:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
-.row:hover{border-color:var(--blue)}
-.num{counter-increment:s;width:30px;height:30px;border-radius:50%;border:1px solid var(--blue);display:grid;place-items:center;font-weight:700;color:var(--cyan);flex:none;font-size:13px}
-.num::before{content:counter(s)}
-.row .t{flex:1}.row .t b{display:block;font-weight:600}
-.btn{background:var(--cyan);color:#04101f;font-weight:700;border-radius:9px;padding:6px 14px;font-size:13px;flex:none}
-.sep{color:var(--mute);font-size:12px;letter-spacing:.08em;margin:14px 0 8px}
-/* pick up */
-.pick{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;min-width:210px;flex:none}
-.card:hover{border-color:var(--blue)}
-.card b{display:block;font-size:14px}
-.bar{height:5px;background:#1a2440;border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))}
-/* az */
-.az{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 14px}
-.az a{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:3px 11px;font-size:13px;color:var(--mute)}
-.az a:hover{color:var(--text);border-color:var(--blue)}
-.edu{margin-top:10px}
-.edu>summary b{font-size:16px}
-.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2a6df4,#5ee0ff);display:grid;place-items:center;font-weight:700;color:#04101f;flex:none}
-.edu>summary .meta{margin-left:4px}
-.group{margin-top:14px}
-.group>.sep{margin:0 0 8px}
-details.bc{background:var(--panel2);border-radius:12px;margin-bottom:8px}
-details.bc>summary{padding:11px 14px}
-details.bc .body{padding:0 14px 12px}
-.lessons{display:flex;flex-direction:column;gap:6px}
-.les{display:flex;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);align-items:center}
-.les:hover{border-color:var(--blue)}
-.les span:first-child{color:var(--cyan);font-weight:700;width:18px}
-.les .meta{margin-left:auto}
-.single{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:8px}
-.single:hover{border-color:var(--blue)}
-.single .meta{margin-left:auto}
-.empty{color:var(--mute);font-size:13px;padding:4px 2px}
-.foot{margin-top:60px;color:#5f6c88;font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1160px;margin:0 auto;padding:22px 24px 90px}
+/* nav */
+.nav{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:6px 0 26px}
+.logo{font-weight:800;letter-spacing:.32em;font-size:13px}.logo b{color:var(--cyan)}
+.search{flex:1;max-width:420px;background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:9px 16px;color:var(--mute);font-size:14px;backdrop-filter:blur(10px)}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--cyan);font-weight:700}
+h2.sec{font-size:22px;letter-spacing:-.3px;margin:56px 0 4px}
+.secsub{color:var(--mute);margin-bottom:18px}
+/* hero */
+.hero{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(94,224,255,.35);min-height:340px;display:flex;align-items:flex-end;box-shadow:0 0 60px rgba(77,163,255,.18)}
+.hero{background:#050914}
+.hero img{position:absolute;top:0;right:0;bottom:0;left:auto;width:66%;filter:saturate(1.1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050914 34%,rgba(5,9,20,.55) 52%,rgba(5,9,20,0) 80%),linear-gradient(0deg,rgba(5,9,20,.55),transparent 40%)}
+@media(max-width:900px){.hero img{width:100%;opacity:.45}}
+.hero .in{position:relative;z-index:2;padding:36px;max-width:500px}
+.hero h1{font-size:44px;line-height:1.05;letter-spacing:-1px;margin:8px 0 10px}
+.hero p{color:#c3d1ee;margin-bottom:20px}
+.pill{display:inline-flex;gap:8px;align-items:center;font-size:12px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:rgba(255,255,255,.04);color:var(--mute)}
+.cta{display:inline-block;background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04101f;font-weight:800;padding:12px 24px;border-radius:12px;box-shadow:0 0 28px rgba(94,224,255,.45);transition:.2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(94,224,255,.7)}
+.stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+/* cards */
+.grid{display:grid;gap:16px}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:16px;overflow:hidden;backdrop-filter:blur(12px);transition:.25s;display:block}
+.card:hover{transform:translateY(-5px);border-color:rgba(94,224,255,.6);box-shadow:0 12px 40px rgba(77,163,255,.25),0 0 0 1px rgba(94,224,255,.25)}
+.thumb{position:relative;aspect-ratio:16/9;background:#0b1428;overflow:hidden}
+.thumb img{transition:.5s}.card:hover .thumb img{transform:scale(1.06)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,9,20,.75),transparent 55%)}
+.play{position:absolute;z-index:3;right:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:rgba(94,224,255,.92);color:#04101f;display:grid;place-items:center;font-size:12px;opacity:0;transform:scale(.8);transition:.25s}
+.card:hover .play{opacity:1;transform:scale(1)}
+.badge{position:absolute;z-index:3;left:10px;top:10px;min-width:30px;height:30px;padding:0 9px;border-radius:99px;background:rgba(5,9,20,.75);border:1px solid var(--cyan);color:var(--cyan);font-weight:800;font-size:13px;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.badge.free{border-color:var(--green);color:var(--green)}
+.badge.soon{border-color:var(--amber);color:var(--amber)}
+.body{padding:12px 14px 14px}
+.body h4{font-size:14.5px;line-height:1.3}
+.meta{color:var(--mute);font-size:12.5px;margin-top:3px}
+.bar{height:4px;background:rgba(255,255,255,.1);position:absolute;left:0;right:0;bottom:0;z-index:3}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 10px var(--cyan)}
+.ph{display:grid;place-items:center;width:100%;height:100%;font-size:46px;font-weight:800;color:rgba(255,255,255,.85);background:linear-gradient(135deg,#1b3a8a,#6a3df0 60%,#0e7ac8)}
+.ph.soon{background:linear-gradient(135deg,#1a2238,#2a2f4f);color:rgba(255,255,255,.35);font-size:15px;letter-spacing:.2em}
+/* setup tiles */
+.tile{display:flex;gap:16px;align-items:center;padding:18px 20px}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,rgba(94,224,255,.25),rgba(139,123,255,.25));border:1px solid var(--line);flex:none}
+/* pickup */
+.rail{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.rail .card{width:270px;flex:none;scroll-snap-align:start}
+.rail::-webkit-scrollbar{height:6px}.rail::-webkit-scrollbar-thumb{background:var(--line);border-radius:9px}
+/* educators */
+.az{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
+.az a{display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--line);border-radius:99px;padding:5px 14px 5px 5px;font-size:13px;transition:.2s}
+.az a:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(94,224,255,.25)}
+.av{width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;background:linear-gradient(135deg,#2a6df4,#8b7bff);display:grid;place-items:center;font-weight:800;color:#fff;font-size:12px}
+.av.lg{width:52px;height:52px;font-size:20px;border:2px solid rgba(94,224,255,.6);box-shadow:0 0 18px rgba(94,224,255,.3)}
+details.edu{background:var(--glass);border:1px solid var(--line);border-radius:20px;margin-bottom:14px;backdrop-filter:blur(12px);transition:.25s}
+details.edu[open]{border-color:rgba(94,224,255,.4);box-shadow:0 0 40px rgba(77,163,255,.12)}
+details.edu>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:16px 20px}
+details.edu>summary::-webkit-details-marker{display:none}
+details.edu>summary::after{content:"+";margin-left:auto;font-size:24px;color:var(--cyan);transition:.2s}
+details.edu[open]>summary::after{transform:rotate(45deg)}
+details.edu summary b{font-size:18px;display:block;line-height:1.2}
+.edubody{padding:4px 20px 22px}
+.lbl{font-size:11px;letter-spacing:.18em;color:var(--mute);font-weight:700;margin:14px 0 10px}
+.bc{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;background:rgba(255,255,255,.02)}
+.bchead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bchead b{font-size:16px}
+.empty{color:var(--mute);padding:6px 0}
+.foot{margin-top:70px;color:#5f6c88;font-size:12px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:900px){.g5,.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:32px}.hero .in{padding:24px}}
+@media(max-width:560px){.g5,.g4,.g3,.g2{grid-template-columns:1fr}.search{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="top">
-    <div>
-      <h1>Learn <span class="beta">BETA v2</span></h1>
-      <p class="sub">Start with the FREEDM Academy, then explore every educator.</p>
-    </div>
-    <div class="search">Search courses or educators…</div>
+  <div class="nav">
+    <div class="logo">TRADE <b>FREEDM</b></div>
+    <div class="search">Search courses, bootcamps, educators…</div>
+    <span class="pill">BETA v3</span>
   </div>
 
-  <!-- 1. ACADEMY -->
-  <h2>START HERE</h2>
-  <details class="academy" open>
-    <summary><b>FREEDM Academy</b><span class="tag free">Start here</span><span class="meta">5 courses · take in order</span></summary>
-    <div class="body">
-      <div class="path">
-        <a class="row" href="#"><span class="num"></span><div class="t"><b>Trading Essentials</b><span class="meta">Manny Q · 10 lessons · 20m</span></div><span class="btn">Start</span></a>
-        <a class="row" href="#"><span class="num"></span><div class="t"><b>News, Fundamentals &amp; Market Conditions</b><span class="meta">Manny Q · 10 lessons · 35m</span></div></a>
-        <a class="row" href="#"><span class="num"></span><div class="t"><b>Risk Management &amp; Position Sizing</b><span class="meta">Manny Q · 9 lessons · 29m</span></div></a>
-        <a class="row" href="#"><span class="num"></span><div class="t"><b>Trade Management &amp; Performance</b><span class="meta">Manny Q · 9 lessons · 22m</span></div></a>
-        <a class="row" href="#"><span class="num"></span><div class="t"><b>Trading Mindset &amp; Discipline</b><span class="meta">Manny Q · 18 lessons · 40m</span></div></a>
-      </div>
-      <div class="sep">GETTING SET UP</div>
-      <div class="path" style="counter-reset:none">
-        <a class="single" href="#"><b>FREEDM Onboarding</b><span class="meta">21 videos · 47m · 19% done</span></a>
-        <a class="single" href="#"><b>Scanner Overviews</b><span class="meta">4 videos · 3m</span></a>
-      </div>
+  <!-- HERO -->
+  <div class="hero">
+    <img src="academy.webp" alt="">
+    <div class="in">
+      <div class="eyebrow">START HERE</div>
+      <h1>FREEDM Academy</h1>
+      <p>Build your foundation in trading basics and risk. Start with Trading Essentials, then take each section in order.</p>
+      <a class="cta" href="#academy">Start Trading Essentials →</a>
+      <div class="stats"><span class="pill">5 courses</span><span class="pill">2h 26m</span><span class="pill">Beginner</span></div>
     </div>
-  </details>
-
-  <!-- 2. PICK UP -->
-  <h2>PICK UP WHERE YOU LEFT OFF</h2>
-  <div class="pick">
-    <a class="card" href="#"><b>Midnight Markups</b><span class="meta">Ace · Part 1 of 2</span><div class="bar"><i style="width:64%"></i></div></a>
-    <a class="card" href="#"><b>Flowprint</b><span class="meta">Manny Q</span><div class="bar"><i style="width:71%"></i></div></a>
-    <a class="card" href="#"><b>Market Structure Fundamentals</b><span class="meta">Manny Q</span><div class="bar"><i style="width:51%"></i></div></a>
-    <a class="card" href="#"><b>Fibonacci Masterclass</b><span class="meta">Manny Q</span><div class="bar"><i style="width:42%"></i></div></a>
-    <a class="card" href="#"><b>MTF OrderFlow Tracing</b><span class="meta">Manny Q</span><div class="bar"><i style="width:33%"></i></div></a>
-    <a class="card" href="#"><b>Fakeout Strategy Bootcamp Part 1</b><span class="meta">Robbe Van Den Bremt</span><div class="bar"><i style="width:18%"></i></div></a>
-    <a class="card" href="#"><b>Golden Trend: What is Golden Trend?</b><span class="meta">Cruzr</span><div class="bar"><i style="width:32%"></i></div></a>
   </div>
 
-  <!-- 3. EDUCATORS -->
-  <h2>EDUCATORS (A to Z)</h2>
+  <!-- ACADEMY -->
+  <h2 class="sec" id="academy">The Academy path</h2>
+  <p class="secsub">Take these in order. Trading Essentials is your onboarding for everything else.</p>
+  <div class="grid g5">
+    <a class="card" href="#"><div class="thumb"><img src="c-essentials.webp" alt=""><span class="badge">1</span><span class="play">▶</span></div><div class="body"><h4>Trading Essentials</h4><div class="meta">Manny Q · 10 lessons · 20m</div></div></a>
+    <a class="card" href="#"><div class="thumb"><img src="c-news.webp" alt=""><span class="badge">2</span><span class="play">▶</span></div><div class="body"><h4>News, Fundamentals &amp; Market Conditions</h4><div class="meta">Manny Q · 10 lessons · 35m</div></div></a>
+    <a class="card" href="#"><div class="thumb"><img src="c-risk.webp" alt=""><span class="badge">3</span><span class="play">▶</span></div><div class="body"><h4>Risk Management &amp; Position Sizing</h4><div class="meta">Manny Q · 9 lessons · 29m</div></div></a>
+    <a class="card" href="#"><div class="thumb"><img src="c-trade-mgmt.webp" alt=""><span class="badge">4</span><span class="play">▶</span></div><div class="body"><h4>Trade Management &amp; Performance</h4><div class="meta">Manny Q · 9 lessons · 22m</div></div></a>
+    <a class="card" href="#"><div class="thumb"><img src="c-mindset.webp" alt=""><span class="badge">5</span><span class="play">▶</span></div><div class="body"><h4>Trading Mindset &amp; Discipline</h4><div class="meta">Manny Q · 18 lessons · 40m</div></div></a>
+  </div>
+
+  <div class="lbl" style="margin-top:26px">GETTING SET UP</div>
+  <div class="grid g2">
+    <a class="card tile" href="#"><div class="ico">🚀</div><div><h4>FREEDM Onboarding</h4><div class="meta">Walk through FREEDM, MT5 or TradeLocker on a demo account, risk, scanners and alerts · 21 videos · 47m</div></div></a>
+    <a class="card tile" href="#"><div class="ico">📡</div><div><h4>Scanner Overviews</h4><div class="meta">A short video for each scanner: what it shows and how to use it · 4 videos · 3m</div></div></a>
+  </div>
+
+  <!-- PICK UP -->
+  <h2 class="sec">Pick up where you left off</h2>
+  <p class="secsub">Jump straight back in.</p>
+  <div class="rail">
+    <a class="card" href="#"><div class="thumb"><img src="c-midnight.jpg" alt=""><span class="play">▶</span><div class="bar"><i style="width:64%"></i></div></div><div class="body"><h4>Midnight Markups</h4><div class="meta">Ace · Part 1 of 2 · 64%</div></div></a>
+    <a class="card" href="#"><div class="thumb"><div class="ph">F</div><span class="play">▶</span><div class="bar"><i style="width:71%"></i></div></div><div class="body"><h4>Flowprint</h4><div class="meta">Manny Q · 71%</div></div></a>
+    <a class="card" href="#"><div class="thumb"><img src="c-structure-fund.webp" alt=""><span class="play">▶</span><div class="bar"><i style="width:51%"></i></div></div><div class="body"><h4>Market Structure Fundamentals</h4><div class="meta">Manny Q · 51%</div></div></a>
+    <a class="card" href="#"><div class="thumb"><img src="c-fibonacci.webp" alt=""><span class="play">▶</span><div class="bar"><i style="width:42%"></i></div></div><div class="body"><h4>Fibonacci Masterclass</h4><div class="meta">Manny Q · 42%</div></div></a>
+    <a class="card" href="#"><div class="thumb"><img src="c-orderflow.webp" alt=""><span class="play">▶</span><div class="bar"><i style="width:33%"></i></div></div><div class="body"><h4>MTF OrderFlow Tracing</h4><div class="meta">Manny Q · 33%</div></div></a>
+    <a class="card" href="#"><div class="thumb"><img src="c-fakeout1.webp" alt=""><span class="play">▶</span><div class="bar"><i style="width:18%"></i></div></div><div class="body"><h4>Fakeout Strategy Bootcamp Part 1</h4><div class="meta">Robbe Van Den Bremt · 18%</div></div></a>
+    <a class="card" href="#"><div class="thumb"><img src="c-whatisgt.webp" alt=""><span class="play">▶</span><div class="bar"><i style="width:32%"></i></div></div><div class="body"><h4>What is Golden Trend?</h4><div class="meta">Cruzr · 32%</div></div></a>
+  </div>
+
+  <!-- EDUCATORS -->
+  <h2 class="sec">Educators</h2>
+  <p class="secsub">A to Z. Each educator's bootcamps and courses, in one place.</p>
   <div class="az">
-    <a href="#ace">Ace</a><a href="#alexis">Alexis</a><a href="#cruzr">Cruzr</a><a href="#jose">José Moreno</a><a href="#lanre">Lanre Adelekan</a><a href="#manny">Manny Q</a><a href="#patrick">Patrick Ross</a><a href="#robbe">Robbe Van Den Bremt</a><a href="#skylar">Skylar Saechao</a><a href="#stedroy">Stedroy Crump Jr</a>
+    <a href="#ace"><span class="av"><img src="a-ace.webp" alt=""></span>Ace</a>
+    <a href="#alexis"><span class="av"><img src="a-alexis.webp" alt=""></span>Alexis</a>
+    <a href="#cruzr"><span class="av"><img src="a-cruzr.webp" alt=""></span>Cruzr</a>
+    <a href="#jose"><span class="av"><img src="a-jose.webp" alt=""></span>José Moreno</a>
+    <a href="#lanre"><span class="av">L</span>Lanre Adelekan</a>
+    <a href="#manny"><span class="av"><img src="a-manny.webp" alt=""></span>Manny Q</a>
+    <a href="#patrick"><span class="av">P</span>Patrick Ross</a>
+    <a href="#robbe"><span class="av"><img src="a-robbe.webp" alt=""></span>Robbe Van Den Bremt</a>
+    <a href="#skylar"><span class="av">S</span>Skylar Saechao</a>
+    <a href="#stedroy"><span class="av"><img src="a-stedroy.webp" alt=""></span>Stedroy Crump Jr</a>
   </div>
 
+  <!-- ACE -->
   <details class="edu" id="ace" open>
-    <summary><span class="avatar">A</span><b>Ace</b><span class="meta">1 bootcamp · 1 course</span></summary>
-    <div class="body">
-      <div class="group"><div class="sep">BOOTCAMPS</div>
-        <details class="bc" open><summary><b>Bank Break Bootcamp</b><span class="meta">4 courses · 39m</span></summary>
-          <div class="body"><div class="lessons">
-            <a class="les" href="#"><span>1</span>Market Direction<span class="meta">9m</span></a>
-            <a class="les" href="#"><span>2</span>Bank Levels<span class="meta">7m</span></a>
-            <a class="les" href="#"><span>3</span>Counter Trend<span class="meta">8m</span></a>
-            <a class="les" href="#"><span>4</span>The Break + Snipe Confirmation<span class="meta">15m</span></a>
-          </div></div>
-        </details>
+    <summary><span class="av lg"><img src="a-ace.webp" alt=""></span><div><b>Ace</b><span class="meta">1 bootcamp · 1 course</span></div></summary>
+    <div class="edubody">
+      <div class="lbl">BOOTCAMP</div>
+      <div class="bc">
+        <div class="bchead"><b>Bank Break Bootcamp</b><span class="pill">4 lessons · 39m</span></div>
+        <div class="grid g4">
+          <a class="card" href="#"><div class="thumb"><img src="c-direction.webp" alt=""><span class="badge">1</span><span class="play">▶</span></div><div class="body"><h4>Market Direction</h4><div class="meta">9m</div></div></a>
+          <a class="card" href="#"><div class="thumb"><img src="c-banklevels.webp" alt=""><span class="badge">2</span><span class="play">▶</span></div><div class="body"><h4>Bank Levels</h4><div class="meta">7m</div></div></a>
+          <a class="card" href="#"><div class="thumb"><img src="c-countertrend.webp" alt=""><span class="badge">3</span><span class="play">▶</span></div><div class="body"><h4>Counter Trend</h4><div class="meta">8m</div></div></a>
+          <a class="card" href="#"><div class="thumb"><img src="c-snipe.webp" alt=""><span class="badge">4</span><span class="play">▶</span></div><div class="body"><h4>The Break + Snipe Confirmation</h4><div class="meta">15m</div></div></a>
+        </div>
       </div>
-      <div class="group"><div class="sep">COURSES</div>
-        <a class="single" href="#"><b>Midnight Markups</b><span class="meta">2 parts · 64% watched</span></a>
+      <div class="lbl">COURSES</div>
+      <div class="grid g4">
+        <a class="card" href="#"><div class="thumb"><img src="c-midnight.jpg" alt=""><span class="play">▶</span><div class="bar"><i style="width:64%"></i></div></div><div class="body"><h4>Midnight Markups</h4><div class="meta">2 parts · 64% watched</div></div></a>
       </div>
     </div>
   </details>
 
+  <!-- ALEXIS -->
   <details class="edu" id="alexis">
-    <summary><span class="avatar">A</span><b>Alexis</b><span class="meta">2 bootcamps</span></summary>
-    <div class="body"><div class="group"><div class="sep">BOOTCAMPS</div>
-      <a class="single" href="#"><b>The Simple Edge: Bootcamp Day 1</b><span class="meta">1 course · 18m</span></a>
-      <a class="single" href="#"><b>The Simple Edge: Bootcamp Day 2</b><span class="meta">1 course · 17m</span></a>
-    </div></div>
-  </details>
-
-  <details class="edu" id="cruzr">
-    <summary><span class="avatar">C</span><b>Cruzr</b><span class="meta">1 course</span></summary>
-    <div class="body"><div class="group"><div class="sep">COURSES</div>
-      <a class="single" href="#"><b>Golden Trend Strategy</b><span class="tag free">Free</span><span class="meta">5 lessons · 13m</span></a>
-    </div></div>
-  </details>
-
-  <details class="edu" id="jose">
-    <summary><span class="avatar">J</span><b>José Moreno</b><span class="meta">1 bootcamp · 2 coming soon</span></summary>
-    <div class="body"><div class="group"><div class="sep">BOOTCAMPS</div>
-      <a class="single" href="#"><b>Wyckoff Mastery Bootcamp</b><span class="meta">18 lessons · 15h 36m</span></a>
-      <a class="single" href="#"><b>Charts to Execution Bootcamp</b><span class="tag soon">Coming soon</span></a>
-      <a class="single" href="#"><b>Best of Wyckoff Sundays</b><span class="tag soon">Coming soon</span></a>
-    </div></div>
-  </details>
-
-  <details class="edu" id="lanre">
-    <summary><span class="avatar">L</span><b>Lanre Adelekan</b><span class="meta">Recorded sessions on profile</span></summary>
-    <div class="body"><p class="empty">No courses or bootcamps yet. Recorded sessions live on the educator profile.</p></div>
-  </details>
-
-  <details class="edu" id="manny">
-    <summary><span class="avatar">M</span><b>Manny Q</b><span class="meta">2 courses · plus the Academy above</span></summary>
-    <div class="body"><div class="group"><div class="sep">COURSES</div>
-      <a class="single" href="#"><b>Market Mastery</b><span class="meta">6 lessons · 7h 33m</span></a>
-      <a class="single" href="#"><b>Market Structure Masterclass</b><span class="meta">5 lessons · 2h 38m</span></a>
-    </div></div>
-  </details>
-
-  <details class="edu" id="patrick">
-    <summary><span class="avatar">P</span><b>Patrick Ross</b><span class="meta">2 coming soon</span></summary>
-    <div class="body"><div class="group"><div class="sep">BOOTCAMPS</div>
-      <a class="single" href="#"><b>Wyckoff Bootcamp</b><span class="tag soon">Coming soon</span></a>
-      <a class="single" href="#"><b>How to Create a Stock and Crypto Portfolio</b><span class="tag soon">Coming soon</span></a>
-    </div></div>
-  </details>
-
-  <details class="edu" id="robbe">
-    <summary><span class="avatar">R</span><b>Robbe Van Den Bremt</b><span class="meta">1 bootcamp · 1 course</span></summary>
-    <div class="body">
-      <div class="group"><div class="sep">BOOTCAMPS</div>
-        <details class="bc"><summary><b>Fakeout Strategy Bootcamp</b><span class="meta">2 courses · 55m</span></summary>
-          <div class="body"><div class="lessons">
-            <a class="les" href="#"><span>1</span>Part 1 (Official Day 1)<span class="meta">44m</span></a>
-            <a class="les" href="#"><span>2</span>Part 2<span class="meta">11m</span></a>
-          </div></div>
-        </details>
-      </div>
-      <div class="group"><div class="sep">COURSES</div>
-        <a class="single" href="#"><b>Live chart breakdown: Fakeout Strategy</b><span class="meta">1h 5m</span></a>
+    <summary><span class="av lg"><img src="a-alexis.webp" alt=""></span><div><b>Alexis</b><span class="meta">2 bootcamps</span></div></summary>
+    <div class="edubody">
+      <div class="lbl">BOOTCAMPS</div>
+      <div class="grid g4">
+        <a class="card" href="#"><div class="thumb"><img src="c-simple1.webp" alt=""><span class="play">▶</span></div><div class="body"><h4>The Simple Edge: Day 1</h4><div class="meta">1 course · 18m</div></div></a>
+        <a class="card" href="#"><div class="thumb"><img src="c-simple2.webp" alt=""><span class="play">▶</span></div><div class="body"><h4>The Simple Edge: Day 2</h4><div class="meta">1 course · 17m</div></div></a>
       </div>
     </div>
   </details>
 
-  <details class="edu" id="skylar">
-    <summary><span class="avatar">S</span><b>Skylar Saechao</b><span class="meta">Recorded sessions on profile</span></summary>
-    <div class="body"><p class="empty">No courses or bootcamps yet. Recorded sessions live on the educator profile.</p></div>
+  <!-- CRUZR -->
+  <details class="edu" id="cruzr">
+    <summary><span class="av lg"><img src="a-cruzr.webp" alt=""></span><div><b>Cruzr</b><span class="meta">1 course</span></div></summary>
+    <div class="edubody">
+      <div class="lbl">COURSES</div>
+      <div class="grid g4">
+        <a class="card" href="#"><div class="thumb"><img src="c-goldentrend.webp" alt=""><span class="badge free">FREE</span><span class="play">▶</span></div><div class="body"><h4>Golden Trend Strategy</h4><div class="meta">5 lessons · 13m</div></div></a>
+      </div>
+    </div>
   </details>
 
+  <!-- JOSE -->
+  <details class="edu" id="jose">
+    <summary><span class="av lg"><img src="a-jose.webp" alt=""></span><div><b>José Moreno</b><span class="meta">1 bootcamp · 2 coming soon</span></div></summary>
+    <div class="edubody">
+      <div class="lbl">BOOTCAMPS</div>
+      <div class="grid g4">
+        <a class="card" href="#"><div class="thumb"><div class="ph">W</div><span class="play">▶</span></div><div class="body"><h4>Wyckoff Mastery Bootcamp</h4><div class="meta">18 lessons · 15h 36m</div></div></a>
+        <a class="card" href="#"><div class="thumb"><div class="ph soon">COMING SOON</div><span class="badge soon">SOON</span></div><div class="body"><h4>Charts to Execution Bootcamp</h4></div></a>
+        <a class="card" href="#"><div class="thumb"><div class="ph soon">COMING SOON</div><span class="badge soon">SOON</span></div><div class="body"><h4>Best of Wyckoff Sundays</h4></div></a>
+      </div>
+    </div>
+  </details>
+
+  <!-- LANRE -->
+  <details class="edu" id="lanre">
+    <summary><span class="av lg">L</span><div><b>Lanre Adelekan</b><span class="meta">Recorded sessions on profile</span></div></summary>
+    <div class="edubody"><p class="empty">No courses or bootcamps yet. Recorded sessions live on the educator profile.</p></div>
+  </details>
+
+  <!-- MANNY -->
+  <details class="edu" id="manny">
+    <summary><span class="av lg"><img src="a-manny.webp" alt=""></span><div><b>Manny Q</b><span class="meta">2 courses · plus the Academy above</span></div></summary>
+    <div class="edubody">
+      <div class="lbl">COURSES</div>
+      <div class="grid g4">
+        <a class="card" href="#"><div class="thumb"><img src="c-mastery.webp" alt=""><span class="play">▶</span></div><div class="body"><h4>Market Mastery</h4><div class="meta">6 lessons · 7h 33m</div></div></a>
+        <a class="card" href="#"><div class="thumb"><img src="c-structure.webp" alt=""><span class="play">▶</span></div><div class="body"><h4>Market Structure Masterclass</h4><div class="meta">5 lessons · 2h 38m</div></div></a>
+      </div>
+    </div>
+  </details>
+
+  <!-- PATRICK -->
+  <details class="edu" id="patrick">
+    <summary><span class="av lg">P</span><div><b>Patrick Ross</b><span class="meta">2 coming soon</span></div></summary>
+    <div class="edubody">
+      <div class="lbl">BOOTCAMPS</div>
+      <div class="grid g4">
+        <a class="card" href="#"><div class="thumb"><div class="ph soon">COMING SOON</div><span class="badge soon">SOON</span></div><div class="body"><h4>Wyckoff Bootcamp</h4></div></a>
+        <a class="card" href="#"><div class="thumb"><div class="ph soon">COMING SOON</div><span class="badge soon">SOON</span></div><div class="body"><h4>How to Create a Stock and Crypto Portfolio</h4></div></a>
+      </div>
+    </div>
+  </details>
+
+  <!-- ROBBE -->
+  <details class="edu" id="robbe">
+    <summary><span class="av lg"><img src="a-robbe.webp" alt=""></span><div><b>Robbe Van Den Bremt</b><span class="meta">1 bootcamp · 1 course</span></div></summary>
+    <div class="edubody">
+      <div class="lbl">BOOTCAMP</div>
+      <div class="bc">
+        <div class="bchead"><b>Fakeout Strategy Bootcamp</b><span class="pill">2 lessons · 55m</span></div>
+        <div class="grid g4">
+          <a class="card" href="#"><div class="thumb"><img src="c-fakeout1.webp" alt=""><span class="badge">1</span><span class="play">▶</span><div class="bar"><i style="width:18%"></i></div></div><div class="body"><h4>Part 1 (Official Day 1)</h4><div class="meta">44m</div></div></a>
+          <a class="card" href="#"><div class="thumb"><img src="c-fakeout2.webp" alt=""><span class="badge">2</span><span class="play">▶</span></div><div class="body"><h4>Part 2</h4><div class="meta">11m</div></div></a>
+        </div>
+      </div>
+      <div class="lbl">COURSES</div>
+      <div class="grid g4">
+        <a class="card" href="#"><div class="thumb"><img src="c-livefakeout.webp" alt=""><span class="play">▶</span></div><div class="body"><h4>Live chart breakdown: Fakeout Strategy</h4><div class="meta">1h 5m</div></div></a>
+      </div>
+    </div>
+  </details>
+
+  <!-- SKYLAR -->
+  <details class="edu" id="skylar">
+    <summary><span class="av lg">S</span><div><b>Skylar Saechao</b><span class="meta">Recorded sessions on profile</span></div></summary>
+    <div class="edubody"><p class="empty">No courses or bootcamps yet. Recorded sessions live on the educator profile.</p></div>
+  </details>
+
+  <!-- STEDROY -->
   <details class="edu" id="stedroy">
-    <summary><span class="avatar">S</span><b>Stedroy Crump Jr</b><span class="meta">1 bootcamp · 1 coming soon</span></summary>
-    <div class="body"><div class="group"><div class="sep">BOOTCAMPS</div>
-      <a class="single" href="#"><b>SmartSnipe Bootcamp</b><span class="meta">2 lessons · 2h 12m</span></a>
-      <a class="single" href="#"><b>TradingView 101</b><span class="tag soon">Coming soon</span></a>
-    </div></div>
+    <summary><span class="av lg"><img src="a-stedroy.webp" alt=""></span><div><b>Stedroy Crump Jr</b><span class="meta">1 bootcamp · 1 coming soon</span></div></summary>
+    <div class="edubody">
+      <div class="lbl">BOOTCAMPS</div>
+      <div class="grid g4">
+        <a class="card" href="#"><div class="thumb"><img src="c-smartsnipe.webp" alt=""><span class="play">▶</span></div><div class="body"><h4>SmartSnipe Bootcamp</h4><div class="meta">2 lessons · 2h 12m</div></div></a>
+        <a class="card" href="#"><div class="thumb"><div class="ph soon">COMING SOON</div><span class="badge soon">SOON</span></div><div class="body"><h4>TradingView 101</h4></div></a>
+      </div>
+    </div>
   </details>
 
   <div class="foot">Mockup for layout review only. Trading involves substantial risk of loss and isn't right for everyone. Past performance doesn't guarantee future results. Nothing on this site is financial advice.</div>
